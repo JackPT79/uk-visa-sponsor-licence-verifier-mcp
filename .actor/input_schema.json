@@ -111,12 +111,7 @@
         "changed"
       ],
       "items": {
-        "type": "string",
-        "enum": [
-          "added",
-          "removed",
-          "changed"
-        ]
+        "type": "string"
       }
     },
     "refreshRegister": {
