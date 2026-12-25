@@ -1,0 +1,137 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string"
+      },
+      "query": {
+        "type": "string"
+      },
+      "licensed": {
+        "type": "boolean"
+      },
+      "status": {
+        "type": "string"
+      },
+      "confidence": {
+        "type": "number"
+      },
+      "organisationName": {
+        "type": "string"
+      },
+      "townCity": {
+        "type": "string"
+      },
+      "county": {
+        "type": "string"
+      },
+      "typeAndRating": {
+        "type": "string"
+      },
+      "primaryRoute": {
+        "type": "string"
+      },
+      "routes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "bestMatch": {
+        "type": "object"
+      },
+      "matches": {
+        "type": "array"
+      },
+      "changeType": {
+        "type": "string"
+      },
+      "previous": {
+        "type": "object"
+      },
+      "current": {
+        "type": "object"
+      },
+      "registerDate": {
+        "type": "string"
+      },
+      "sourceUrl": {
+        "type": "string"
+      },
+      "checkedAt": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "query",
+          "licensed",
+          "status",
+          "confidence",
+          "organisationName",
+          "townCity",
+          "typeAndRating",
+          "primaryRoute",
+          "routes",
+          "changeType",
+          "registerDate"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "query": {
+            "label": "Query",
+            "format": "text"
+          },
+          "licensed": {
+            "label": "Licensed",
+            "format": "boolean"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "confidence": {
+            "label": "Confidence",
+            "format": "number"
+          },
+          "organisationName": {
+            "label": "Organisation Name",
+            "format": "text"
+          },
+          "townCity": {
+            "label": "Town / City",
+            "format": "text"
+          },
+          "typeAndRating": {
+            "label": "Type & Rating",
+            "format": "text"
+          },
+          "primaryRoute": {
+            "label": "Primary Route",
+            "format": "text"
+          },
+          "routes": {
+            "label": "All Routes",
+            "format": "array"
+          },
+          "changeType": {
+            "label": "Change Type",
+            "format": "text"
+          },
+          "registerDate": {
+            "label": "Register Date",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

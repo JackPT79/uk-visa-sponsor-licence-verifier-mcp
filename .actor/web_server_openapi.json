@@ -1,0 +1,70 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "UK Visa Sponsor Licence Verifier MCP",
+    "version": "1.0.0",
+    "description": "Fast Standby HTTP + MCP server for verifying UK Home Office licensed visa sponsors, searching the register, and tracking daily changes."
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Service metadata and readiness probe",
+        "responses": {
+          "200": {
+            "description": "Service info or readiness probe OK"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health check and register cache status",
+        "responses": {
+          "200": {
+            "description": "Health status JSON"
+          }
+        }
+      }
+    },
+    "/check": {
+      "post": {
+        "summary": "Verify one or more UK company names against the sponsor register",
+        "responses": {
+          "200": {
+            "description": "Verification results JSON"
+          }
+        }
+      }
+    },
+    "/search": {
+      "post": {
+        "summary": "Search licensed UK visa sponsors by text, town, county, route, or rating",
+        "responses": {
+          "200": {
+            "description": "Matching sponsors JSON"
+          }
+        }
+      }
+    },
+    "/changes": {
+      "post": {
+        "summary": "Compare the live register against a prior CSV URL or saved snapshot",
+        "responses": {
+          "200": {
+            "description": "Register diff JSON"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "Streamable HTTP MCP JSON-RPC 2.0 endpoint",
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response"
+          }
+        }
+      }
+    }
+  }
+}

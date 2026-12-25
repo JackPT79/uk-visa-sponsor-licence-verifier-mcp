@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "uk-visa-sponsor-licence-verifier-mcp",
+  "title": "UK Visa Sponsor Licence Verifier MCP",
+  "description": "Verify UK visa sponsor licences, routes, A/B ratings, and daily Home Office register changes via fast Standby MCP, HTTP API, or batch runs. Official GOV.UK data (OGL v3.0).",
+  "version": "1.0",
+  "meta": {
+    "generatedBy": "Cursor"
+  },
+  "usesStandbyMode": true,
+  "minMemoryMbytes": 512,
+  "defaultMemoryMbytes": 512,
+  "dockerfile": "./Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "webServerSchema": "./web_server_openapi.json",
+  "webServerMcpPath": "/mcp"
+}

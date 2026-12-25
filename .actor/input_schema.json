@@ -1,0 +1,129 @@
+{
+  "title": "UK Visa Sponsor Licence Verifier Input",
+  "description": "Verify UK employers against the live GOV.UK Home Office Register of Licensed Sponsors (Workers), search licensed sponsors by location or visa route, or track daily additions, removals, and rating changes.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Operation mode to run. Format: one of 'check' (verify specific company names), 'search' (filter the register by text, town, route, or rating), or 'changes' (compare today's register against a previous snapshot). Example: 'check'.",
+      "enum": [
+        "check",
+        "search",
+        "changes"
+      ],
+      "default": "check",
+      "prefill": "check",
+      "editor": "select"
+    },
+    "companies": {
+      "title": "Companies to verify",
+      "type": "array",
+      "description": "List of UK company names to verify in 'check' mode. Format: array of company name strings (fuzzy matching handles Ltd/Limited, punctuation, and minor typos). Example: [\"Monzo Bank Ltd\", \"Revolut Ltd\", \"Stripe Payments UK Ltd\"].",
+      "editor": "stringList",
+      "prefill": [
+        "Monzo Bank Ltd",
+        "Revolut Ltd",
+        "Stripe Payments UK Ltd"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "companyName": {
+      "title": "Single company name",
+      "type": "string",
+      "description": "Optional single UK company name to verify in 'check' mode instead of passing a list. Format: plain company name string. Example: 'Monzo Bank Ltd'.",
+      "editor": "textfield"
+    },
+    "query": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Optional company name text filter for 'search' mode. Format: partial or full employer name string. Example: 'Robotics'.",
+      "editor": "textfield"
+    },
+    "town": {
+      "title": "Town or city filter",
+      "type": "string",
+      "description": "Optional UK town or city filter applied across check, search, or changes modes. Format: case-insensitive city or town string. Example: 'London'.",
+      "editor": "textfield"
+    },
+    "county": {
+      "title": "County filter",
+      "type": "string",
+      "description": "Optional UK county filter applied in check or search mode. Format: case-insensitive county name string. Example: 'Surrey'.",
+      "editor": "textfield"
+    },
+    "route": {
+      "title": "Visa route filter",
+      "type": "string",
+      "description": "Optional UK visa sponsorship route filter. Format: partial or exact route string from the Home Office register. Example: 'Skilled Worker' or 'Scale-up'.",
+      "editor": "textfield"
+    },
+    "rating": {
+      "title": "Licence rating filter",
+      "type": "string",
+      "description": "Optional sponsor licence rating filter. Format: partial or exact rating string. Example: 'A rating' or 'B rating'.",
+      "editor": "textfield"
+    },
+    "minConfidence": {
+      "title": "Minimum match confidence",
+      "type": "number",
+      "description": "Minimum fuzzy match score required to classify a company as LICENSED in 'check' mode. Format: decimal number between 0.1 and 1.0 (higher is stricter). Example: 0.72.",
+      "default": 0.72,
+      "prefill": 0.72,
+      "minimum": 0.1,
+      "maximum": 1
+    },
+    "maxMatches": {
+      "title": "Maximum matches per company",
+      "type": "integer",
+      "description": "Maximum number of candidate employer matches returned per queried company in 'check' mode. Format: integer from 1 to 20. Example: 3.",
+      "default": 3,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "limit": {
+      "title": "Result limit",
+      "type": "integer",
+      "description": "Maximum number of sponsor rows returned in 'search' mode or diff rows returned in 'changes' mode. Format: integer from 1 to 500. Example: 25.",
+      "default": 25,
+      "prefill": 25,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "previousRegisterCsvUrl": {
+      "title": "Previous register CSV URL",
+      "type": "string",
+      "description": "Optional direct HTTPS URL to an earlier GOV.UK sponsor register CSV to compare against in 'changes' mode. If omitted, compares against the last saved snapshot. Format: HTTPS URL string. Example: 'https://assets.publishing.service.gov.uk/media/.../register.csv'.",
+      "editor": "textfield"
+    },
+    "changeTypes": {
+      "title": "Change types",
+      "type": "array",
+      "description": "Diff categories to include in 'changes' mode. Format: array containing any of 'added', 'removed', or 'changed'. Example: [\"added\", \"removed\", \"changed\"].",
+      "editor": "stringList",
+      "default": [
+        "added",
+        "removed",
+        "changed"
+      ],
+      "items": {
+        "type": "string",
+        "enum": [
+          "added",
+          "removed",
+          "changed"
+        ]
+      }
+    },
+    "refreshRegister": {
+      "title": "Force register refresh",
+      "type": "boolean",
+      "description": "When true, bypasses the in-memory Standby cache and downloads the latest GOV.UK CSV immediately. Format: boolean (true or false). Example: false.",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "UK Visa Sponsor Licence Verification Results",
+  "description": "Structured sponsor licence verification, search, or daily register diff records from the official GOV.UK Home Office Register of Licensed Sponsors (Workers).",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "Dataset containing verification, search, or register change records.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

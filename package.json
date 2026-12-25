@@ -1,0 +1,21 @@
+{
+  "name": "uk-visa-sponsor-licence-verifier-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Apify Standby HTTP + MCP server and Actor to verify UK visa sponsor licences, routes, A/B ratings, and daily GOV.UK Home Office register changes.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/*.test.js",
+    "mcp": "node src/stdio.js"
+  },
+  "dependencies": {
+    "apify": "^3.7.0"
+  },
+  "bin": {
+    "uk-visa-sponsor-licence-verifier-mcp": "./src/stdio.js"
+  }
+}
