@@ -1,6 +1,8 @@
 # UK Visa Sponsor Licence Verifier MCP
 
 [![uk-visa-sponsor-licence-verifier-mcp MCP server](https://glama.ai/mcp/servers/JackPT79/uk-visa-sponsor-licence-verifier-mcp/badges/score.svg)](https://glama.ai/mcp/servers/JackPT79/uk-visa-sponsor-licence-verifier-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-jackpt79-uk-visa-sponsor-licence-verifier-mcp-71b1a68d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-jackpt79-uk-visa-sponsor-licence-verifier-mcp-71b1a68d)
+
 
 Verify whether any UK employer holds an active **UK Visa Sponsor Licence** directly from the official **GOV.UK Home Office Register of Licensed Sponsors (Workers)** — via **Apify Standby MCP**, **HTTP API**, local **stdio MCP**, or standard batch Actor runs.
 
