@@ -1,5 +1,7 @@
 # UK Visa Sponsor Licence Verifier MCP
 
+[![uk-visa-sponsor-licence-verifier-mcp MCP server](https://glama.ai/mcp/servers/JackPT79/uk-visa-sponsor-licence-verifier-mcp/badges/score.svg)](https://glama.ai/mcp/servers/JackPT79/uk-visa-sponsor-licence-verifier-mcp)
+
 Verify whether any UK employer holds an active **UK Visa Sponsor Licence** directly from the official **GOV.UK Home Office Register of Licensed Sponsors (Workers)** — via **Apify Standby MCP**, **HTTP API**, local **stdio MCP**, or standard batch Actor runs.
 
 Built for recruiters, job boards, immigration/HR teams, job-seeker AI agents, and compliance workflows that need instant, accurate answers to: *"Can this UK company sponsor a Skilled Worker or Scale-up visa right now?"*
